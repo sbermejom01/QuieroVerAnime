@@ -1,0 +1,261 @@
+/* ================= CONTENEDOR PRINCIPAL ================= */
+.anime-detalle {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 2rem;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #1a002b, #330066, #6a0dad);
+    box-shadow: 0 8px 25px rgba(255, 105, 180, 0.4);
+    color: #fff;
+    animation: fadeIn 1s ease-in;
+}
+
+/* ================= IMAGEN ================= */
+.anime-imagen {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto 1.5rem auto;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.5);
+}
+
+.anime-imagen img {
+    width: 100%;
+    display: block;
+    border-radius: 15px;
+    transition: transform 0.3s;
+}
+
+.anime-imagen img:hover {
+    transform: scale(1.05);
+}
+
+/* ================= TITULO ================= */
+.anime-detalle h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #ffeb3b;
+    text-shadow: 0 0 5px #ff69b4, 0 0 10px #6a0dad;
+    animation: pulse 2s infinite;
+}
+
+/* ================= INFO TABLA ================= */
+.anime-info {
+    overflow-x: auto;
+    margin-bottom: 2rem;
+}
+
+.anime-info table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: rgba(0,0,0,0.2);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.anime-info th {
+    background: linear-gradient(90deg, #330066, #6a0dad);
+    color: #ffeb3b;
+    font-size: 1.2rem;
+    padding: 0.8rem;
+    text-align: center;
+}
+
+.anime-info td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.anime-info tr:last-child td {
+    border-bottom: none;
+}
+
+/* ================= BOTON ================= */
+.anime-detalle button {
+    display: block;
+    margin: 1rem auto 2rem auto;
+    padding: 0.8rem 2rem;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(45deg, #ff69b4, #6a0dad, #ffe600);
+    background-size: 200% 200%;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.anime-detalle button:hover {
+    transform: scale(1.05) rotate(-2deg);
+    box-shadow: 0 6px 20px rgba(255, 105, 180, 0.7), 0 0 15px rgba(255, 235, 59, 0.5);
+    background-position: right center;
+}
+
+/* ================= EPISODIOS ================= */
+.anime-episodios h3 {
+    color: #ffeb3b;
+    text-shadow: 0 0 5px #ff69b4, 0 0 10px #6a0dad;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.anime-episodios ul {
+    display: flex;
+    flex-direction: column;
+    max-height: 350px;
+    overflow-y: auto;
+    gap: 1rem;
+    padding: 0.5rem;
+    list-style: none;
+    margin: 0;
+}
+
+.anime-episodios ul::-webkit-scrollbar {
+    width: 8px;
+}
+
+.anime-episodios ul::-webkit-scrollbar-track {
+    background: #1a0b30;
+    border-radius: 4px;
+}
+
+.anime-episodios ul::-webkit-scrollbar-thumb {
+    background: #6a0dad;
+    border-radius: 4px;
+}
+
+/* ================= TARJETA EPISODIO ================= */
+.episodio-anime {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #330066, #6a0dad, #ff69b4);
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.episodio-anime:hover {
+    transform: scale(1.01);
+    box-shadow: 0 6px 20px rgba(255, 105, 180, 0.6), 0 0 10px rgba(255, 235, 59, 0.4);
+    background: linear-gradient(135deg, #ff69b4, #6a0dad, #ffe600);
+}
+
+/* Miniatura del episodio */
+.episodio-anime img {
+    width: 80px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 0 5px #ff69b4;
+}
+
+/* Info del episodio */
+.episodio-anime p {
+    margin: 0;
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+.episodio-anime p:first-child {
+    font-weight: bold;
+    color: #ffeb3b;
+}
+
+.episodio-anime p:last-child {
+    font-size: 0.8rem;
+    color: #aaa;
+}
+
+@media (max-width: 600px) {
+    .episodio-anime {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .episodio-anime img {
+        width: 100%;
+        height: auto;
+    }
+}
+
+
+
+/* ================= REVIEWS ================= */
+.anime-reviews h3 {
+    color: #ffeb3b;
+    text-shadow: 0 0 5px #ff69b4, 0 0 10px #6a0dad;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.anime-review-card {
+    background: rgba(255, 255, 255, 0.05);
+    margin-bottom: 1rem;
+    border-radius: 15px;
+    padding: 1rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.anime-review-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 15px rgba(255, 105, 180, 0.5);
+}
+
+.user-review {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.user-review img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 5px #ff69b4;
+}
+
+.user-review-info p {
+    margin: 0;
+}
+
+.user-review-username {
+    font-weight: bold;
+    color: #ffeb3b;
+}
+
+.user-review-id {
+    font-size: 0.8rem;
+    color: #aaa;
+}
+
+/* ================= TEXTO DE REVIEW ================= */
+.user-review-text p {
+    margin: 0;
+    color: #fff;
+    font-size: 0.9rem;
+
+    /* Limitar altura */
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* ================= ANIMACIONES ================= */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}

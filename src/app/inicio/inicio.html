@@ -1,0 +1,95 @@
+<div class="search-box">
+  <h1>Buscar Anime</h1>
+  <input [(ngModel)]="query" placeholder="Nombre del anime" />
+  <button (click)="buscarAnime()">Buscar</button>
+</div>
+
+<div class="listAnimes">
+  <h2>Resultados</h2>
+  <ul>
+    @for (anime of resultados; track $index) {
+      <li>
+        <a routerLink="/anime/{{ anime.mal_id }}" routerLinkActive="active">
+        <div class="anime-card">
+          <img [src]="anime.images.jpg.image_url" alt="{{ anime.title }}" />
+          <div class="anime-title">{{ anime.title }}</div>
+          <div class="anime-score">{{ anime.score }}</div>
+          <div class="anime-type-year">
+          @if (anime.type) {
+            {{ anime.type }}
+          } @else {
+            ??
+          }
+           - 
+          @if (anime.year) {
+            {{ anime.year }}
+          } @else {
+            ??
+          } 
+          </div>
+        </div>
+        </a>
+      </li>
+    }
+  </ul>
+</div>
+
+<div class="listAnimes">
+  <h2>Top Animes</h2>
+  <ul>
+    @for (anime of topAnimes; track $index) {
+      <li>
+        <a routerLink="/anime/{{ anime.mal_id }}" routerLinkActive="active">
+        <div class="anime-card">
+          <img [src]="anime.images.jpg.image_url" alt="{{ anime.title }}" />
+          <div class="anime-title">{{ anime.title }}</div>
+          <div class="anime-score">{{ anime.score }}</div>
+          <div class="anime-type-year">
+          @if (anime.type) {
+            {{ anime.type }}
+          } @else {
+            ??
+          }
+           - 
+          @if (anime.year) {
+            {{ anime.year }}
+          } @else {
+            ??
+          } 
+          </div>
+        </div>
+        </a>
+      </li>
+    }
+  </ul>
+</div>
+
+<div class="listAnimes">
+  <h2>Próximamente</h2>
+  <ul>
+    @for (anime of proximamenteAnimes; track $index) {
+      <li>
+        <a routerLink="/anime/{{ anime.mal_id }}" routerLinkActive="active">
+        <div class="anime-card">
+          <img [src]="anime.images.jpg.image_url" alt="{{ anime.title }}" />
+          <div class="anime-title">{{ anime.title }}</div>
+          <div class="anime-score">{{ anime.score }}</div>
+          <div class="anime-type-year">
+          @if (anime.type) {
+            {{ anime.type }}
+          } @else {
+            ??
+          }
+           - 
+          @if (anime.year) {
+            {{ anime.year }}
+          } @else {
+            ??
+          } 
+          </div>
+        </div>
+        </a>
+      </li>
+    }
+  </ul>
+</div>

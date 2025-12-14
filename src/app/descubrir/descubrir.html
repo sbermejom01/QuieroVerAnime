@@ -1,0 +1,38 @@
+<h1>Descubre tu siguiente anime favorito</h1>
+
+<div class="anime-card">
+    <img [src]="anime.images.jpg.image_url" alt="{{ anime.title }}" />
+    <div class="anime-title">{{ anime.title }}</div>
+    <div class="anime-score">
+    @if (anime.score) {
+        {{ anime.score }}
+    } @else {
+        ??
+    }
+    </div>
+    <div class="anime-type-year">
+    @if (anime.type) {
+    {{ anime.type }}
+    } @else {
+    ??
+    }
+    - 
+    @if (anime.year) {
+    {{ anime.year }}
+    } @else {
+    ??
+    } 
+    </div>
+    <div class="anime-sinopsis">
+    @if (anime.synopsis) {
+        {{ anime.synopsis }}
+    } @else {
+        No hay sinopsis disponible.
+    }
+    </div>
+    <div class="opciones">
+        <button class="pasar" (click)="obtenerRandomAnime()">❌​</button>
+        <button class="guardar" (click)="obtenerRandomAnime()" (click)="agregarMiLista()">🩷​</button>
+    </div>
+    <a routerLink="/anime/{{ anime.mal_id }}" routerLinkActive="active">Ver detalles</a>
+</div>

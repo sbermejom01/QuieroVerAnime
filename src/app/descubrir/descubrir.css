@@ -1,0 +1,142 @@
+/* ================= H1 ================= */
+h1 {
+    text-align: center;
+    font-size: 2rem;
+    color: #ffeb3b;
+    text-shadow: 0 0 5px #ff69b4, 0 0 10px #6a0dad;
+    margin-bottom: 2rem;
+}
+
+/* ================= TARJETA ANIME ================= */
+.anime-card {
+    position: relative;
+    max-width: 300px;
+    background: linear-gradient(135deg, #1b1b2f, #2c2c44);
+    border-radius: 20px;
+    overflow: hidden;
+    padding: 1rem;
+    margin: 1rem auto;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.anime-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255,105,180,0.5), 0 0 15px rgba(132,94,194,0.3);
+}
+
+/* ================= IMAGEN ================= */
+.anime-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: transform 0.3s;
+}
+
+.anime-card:hover img {
+    transform: scale(1.05);
+}
+
+/* ================= INFO TARJETA ================= */
+.anime-title {
+    margin-top: 0.8rem;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #ffdd59;
+    text-align: center;
+    text-shadow: 0 0 4px #ff6f91, 0 0 8px #845ec2;
+}
+
+.anime-score {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(0,0,0,0.7);
+    color: #fff178;
+    padding: 0.3rem 0.6rem;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+.anime-type-year {
+    margin-top: 0.3rem;
+    font-size: 0.9rem;
+    color: #ffeb3b;
+    text-align: center;
+}
+
+/* ================= SINOPSIS ================= */
+.anime-sinopsis {
+    font-size: 0.85rem;
+    color: #fff;
+    text-align: justify;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+
+/* ================= BOTONES ================= */
+.opciones {
+    margin-top: 0.8rem;
+    display: flex;
+    gap: 1rem;
+}
+
+.opciones button {
+    padding: 0.5rem 0.8rem;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.opciones .pasar {
+    background: #373737;
+    color: #fff;
+}
+
+.opciones .pasar:hover {
+    transform: scale(1.1) rotate(-10deg);
+    box-shadow: 0 4px 12px rgba(255,77,109,0.6);
+}
+
+.opciones .guardar {
+    background: #845ec2;
+    color: #fff;
+}
+
+.opciones .guardar:hover {
+    transform: scale(1.1) rotate(10deg);
+    box-shadow: 0 4px 12px rgba(132,94,194,0.6);
+}
+
+/* ================= LINK DETALLES ================= */
+.anime-card a {
+    margin-top: 0.8rem;
+    text-decoration: none;
+    color: #ffdd59;
+    font-weight: bold;
+    text-align: center;
+    transition: color 0.3s;
+}
+
+.anime-card a:hover {
+    color: #ff6f91;
+}
+
+/* ================= ANIMACIONES ================= */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.anime-card {
+    animation: fadeIn 0.5s ease-in;
+}

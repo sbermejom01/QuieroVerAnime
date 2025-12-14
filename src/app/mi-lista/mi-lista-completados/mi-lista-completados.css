@@ -1,0 +1,126 @@
+.mi-lista-completados {
+    display: flex;
+    overflow-x: auto;
+    gap: 1rem;
+    padding: 1rem 0;
+    scroll-behavior: smooth;
+}
+
+.mi-lista-completados::-webkit-scrollbar {
+    height: 8px;
+}
+
+.mi-lista-completados::-webkit-scrollbar-thumb {
+    background: #ff69b4;
+    border-radius: 4px;
+}
+
+.mi-lista-completados::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.anime-card-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 180px;
+    max-width: 180px;
+    flex-shrink: 0;
+    gap: 0.5rem; 
+}
+
+.anime-card {
+    position: relative;
+    width: 100%;
+    background: #1a002b;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(255, 105, 180, 0.4);
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.5s forwards;
+    animation-delay: calc(var(--i) * 0.05s);
+}
+
+.anime-card:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 25px rgba(255, 105, 180, 0.7);
+}
+
+.anime-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.anime-title {
+    position: absolute;
+    bottom: 40px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #ffeb3b;
+    font-weight: 600;
+    font-size: 1rem;
+    text-shadow: 0 0 8px #ff69b4, 0 0 12px #6a0dad;
+    padding: 0 0.25rem;
+}
+
+.anime-score {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #00ffff;
+    font-weight: 900;
+    font-size: 0.9rem;
+    text-shadow: 0 0 6px #000000;
+}
+
+select#estadoAnime {
+    width: 100%;
+    padding: 0.3rem 0.5rem;
+    border-radius: 8px;
+    border: 1px solid #ff69b4;
+    background: #1a002b;
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+select#estadoAnime:hover {
+    background: #2b0050;
+    box-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+}
+
+.eliminar-anime {
+    padding: 0.5rem;
+    background: rgba(255, 105, 180, 0.2);
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.eliminar-anime:hover {
+    background: rgba(255, 105, 180, 0.4);
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

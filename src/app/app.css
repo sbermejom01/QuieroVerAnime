@@ -1,0 +1,33 @@
+/* ================= GLOBAL ================= */
+:host {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f0c1a, #1a002b, #2b0050);
+    color: #fff;
+    transition: background 0.5s;
+}
+
+main {
+    flex: 1;
+    padding: 2rem;
+    animation: fadeIn 1s ease-in;
+    padding-top: 100px;
+}
+
+/* ================= ANIMACIONES ================= */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}

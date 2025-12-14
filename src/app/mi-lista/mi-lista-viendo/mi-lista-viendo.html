@@ -1,0 +1,21 @@
+<div class="mi-lista-viendo">
+    @for (anime of list; track $index) {
+        <div class="anime-card-wrapper">
+            <a routerLink="/anime/{{ anime.mal_id }}" routerLinkActive="active">
+                <div class="anime-card">
+                    <img [src]="anime.images.jpg.image_url" alt="{{ anime.title }}" />
+                    <div class="anime-title">{{ anime.title }}</div>
+                    <div class="anime-score">{{ anime.score }}</div>
+                </div>
+            </a>
+            <select name="estadoAnime" id="estadoAnime" (change)="moverAnime(anime, $event)">
+                <option value="0"></option>
+                <option value="miListaViendo">Viendo</option>
+                <option value="miListaCompletados">Completados</option>
+                <option value="miListaPlaneados">Planeados</option>
+                <option value="miListaFavoritos">Favoritos</option>
+            </select>
+            <button class="eliminar-anime" (click)="eliminarAnime(anime)">Eliminar</button>
+        </div>
+    }
+</div>

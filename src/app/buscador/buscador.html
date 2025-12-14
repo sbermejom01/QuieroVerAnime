@@ -1,0 +1,87 @@
+<div class="search-box">
+  <h1>Buscar Anime</h1>
+
+  <input [(ngModel)]="queryBuscador" placeholder="Nombre del anime" />
+  
+  <div class="filtros-avanzados">
+  <div class="filtro">
+    <label>Tipo:</label>
+    <select [(ngModel)]="filtros.tipo">
+      <option value="">Cualquiera</option>
+      <option value="tv">TV</option>
+      <option value="movie">Movie</option>
+      <option value="ova">OVA</option>
+      <option value="special">Special</option>
+    </select>
+  </div>
+
+  <div class="filtro">
+    <label>Estado:</label>
+    <select [(ngModel)]="filtros.estado">
+      <option value="">Cualquiera</option>
+      <option value="airing">En emisión</option>
+      <option value="complete">Completado</option>
+      <option value="upcoming">Próximamente</option>
+    </select>
+  </div>
+
+  <div class="filtro">
+    <label>Nota mínima:</label>
+    <input type="number" [(ngModel)]="filtros.notaMin" min="0" max="10" placeholder="0" />
+  </div>
+
+  <div class="filtro">
+    <label>Orden:</label>
+    <select [(ngModel)]="filtros.orden">
+      <option value="score">Nota</option>
+      <option value="popularity">Popularidad</option>
+      <option value="favorites">Favoritos</option>
+    </select>
+  </div>
+
+  <div class="filtro">
+    <label>Dirección:</label>
+    <select [(ngModel)]="filtros.direccion">
+      <option value="desc">Descendente</option>
+      <option value="asc">Ascendente</option>
+    </select>
+  </div>
+</div>
+
+
+  <div class="botones">
+    <button (click)="buscarAnime()">Buscar</button>
+    <button (click)="limpiar()">Limpiar</button>
+  </div>
+  
+</div>
+
+<div class="listAnimes">
+  <h2>Resultados</h2>
+  <ul>
+    @for (anime of resultados; track $index) {
+      <li>
+        <a routerLink="/anime/{{ anime.mal_id }}" routerLinkActive="active">
+        <div class="anime-card">
+          <img [src]="anime.images.jpg.image_url" alt="{{ anime.title }}" />
+          <div class="anime-title">{{ anime.title }}</div>
+          <div class="anime-score">{{ anime.score }}</div>
+          <div class="anime-type-year">
+          @if (anime.type) {
+            {{ anime.type }}
+          } @else {
+            ??
+          }
+           - 
+          @if (anime.year) {
+            {{ anime.year }}
+          } @else {
+            ??
+          } 
+          </div>
+        </div>
+        </a>
+      </li>
+    }
+  </ul>
+</div>

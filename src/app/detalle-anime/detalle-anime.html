@@ -1,0 +1,74 @@
+<div class="anime-detalle">
+  <div class="anime-imagen">
+    <img [src]="animeData.images.jpg.image_url" alt=`{{ animeData.title }}` />
+  </div>
+  <h2>{{ animeData.title }}</h2>
+  <div class="anime-info">
+    <table>
+        <thead>
+            <tr>
+                <th colspan="2">Información del anime</th>
+            </tr>
+        </thead>
+        <tr>
+            <td>Tipo y año:</td>
+            <td>{{ animeData.type }} - {{ animeData.year }}</td>
+        </tr>
+        <tr>
+            <td>Duración:</td>
+            <td>{{ animeData.duration }}</td>
+        </tr>
+        <tr>
+            <td>Estado:</td>
+            <td>{{ animeData.status }}</td>
+        </tr>
+        <tr>
+            <td>Puntuación:</td>
+            <td>{{ animeData.score }}</td>
+        </tr>
+        <tr>
+            <td>Generos:</td>
+            <td>
+                @for (genre of animeData.genres; track $index) {
+                    {{genre.name}}
+                    @if ($index < animeData.genres.length - 1) {
+                        ,
+                    }
+                }
+            </td>
+        </tr>
+    </table>
+  </div>
+  <button (click)="agregarMiLista()"> Añadir a mi lista </button>
+  <div class="anime-episodios">
+    <h3>Episodios ( {{ animeData.episodes }} )</h3>
+    <ul>
+        @for (episode of animeEpisodios; track $index) {
+            <li>
+                <div class="episodio-anime">
+                    <p>{{ episode.mal_id }}</p>
+                    <p>{{ episode.title }}</p>
+                    <p>{{ episode.score }}</p>
+                </div>
+            </li>
+        }
+    </ul>
+  </div>
+  <div class="anime-reviews">
+    <h3>Reviews</h3>
+        @for (review of animeReviews; track $index) {
+        <div class="anime-review-card">
+            <div class="user-review">
+                <img [src]="review.user.images.jpg.image_url" alt="{{ review.user.username }}" />
+                <div class="user-review-info">
+                    <p class="user-review-username">{{ review.user.username }}</p>
+                    <p class="user-review-id">{{ review.user.mal_id }}</p>
+                </div>
+            </div>
+            <div class="user-review-text">
+                <p>{{ review.review }}</p>
+            </div>
+        </div>
+        }
+  </div>
+</div>
